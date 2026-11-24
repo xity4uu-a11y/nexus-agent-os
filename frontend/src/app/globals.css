@@ -1,0 +1,205 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #fafbfc;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f3f5f8;
+  --bg-subtle: #eef1f5;
+  --border-hairline: #e5e7eb;
+  --border-strong: #d1d5db;
+
+  --text-primary: #111318;
+  --text-secondary: #4b5563;
+  --text-muted: #6b7280;
+
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-soft: #eff6ff;
+
+  --pass-fg: #15803d;
+  --pass-bg: #f0fdf4;
+  --pass-border: #bbf7d0;
+
+  --warn-fg: #b45309;
+  --warn-bg: #fffbeb;
+  --warn-border: #fde68a;
+
+  --fail-fg: #b91c1c;
+  --fail-bg: #fef2f2;
+  --fail-border: #fecaca;
+
+  --info-fg: #1d4ed8;
+  --info-bg: #eff6ff;
+  --info-border: #bfdbfe;
+
+  --neutral-fg: #4b5563;
+  --neutral-bg: #f3f4f6;
+  --neutral-border: #e5e7eb;
+
+  --svg-grid: #e5e7eb;
+  --svg-edge: #9ca3af;
+  --svg-card-bg: #ffffff;
+  --svg-card-selected: #eff6ff;
+}
+
+[data-theme="dark"] {
+  --bg-canvas: #0b0d11;
+  --bg-surface: #11141b;
+  --bg-elevated: #171b24;
+  --bg-subtle: #1e2330;
+  --border-hairline: #232836;
+  --border-strong: #32394b;
+
+  --text-primary: #f3f4f6;
+  --text-secondary: #a1a8b8;
+  --text-muted: #767f92;
+
+  --accent: #60a5fa;
+  --accent-hover: #93c5fd;
+  --accent-soft: rgba(96, 165, 250, 0.12);
+
+  --pass-fg: #4ade80;
+  --pass-bg: rgba(74, 222, 128, 0.1);
+  --pass-border: rgba(74, 222, 128, 0.25);
+
+  --warn-fg: #fbbf24;
+  --warn-bg: rgba(251, 191, 36, 0.1);
+  --warn-border: rgba(251, 191, 36, 0.26);
+
+  --fail-fg: #f87171;
+  --fail-bg: rgba(248, 113, 113, 0.1);
+  --fail-border: rgba(248, 113, 113, 0.26);
+
+  --info-fg: #60a5fa;
+  --info-bg: rgba(96, 165, 250, 0.12);
+  --info-border: rgba(96, 165, 250, 0.28);
+
+  --neutral-fg: #9ca3af;
+  --neutral-bg: rgba(156, 163, 175, 0.12);
+  --neutral-border: rgba(156, 163, 175, 0.24);
+
+  --svg-grid: #1c212d;
+  --svg-edge: #4b5563;
+  --svg-card-bg: #141821;
+  --svg-card-selected: #182235;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.nexus-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 10px;
+}
+
+.nexus-input {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-primary);
+  border-radius: 8px;
+  font-size: 0.875rem;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.nexus-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.nexus-btn-primary {
+  background-color: var(--text-primary);
+  color: var(--bg-surface);
+  border: 1px solid var(--text-primary);
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 0.8125rem;
+  transition: opacity 120ms ease, transform 100ms ease;
+}
+
+.nexus-btn-primary:hover:not(:disabled) {
+  opacity: 0.88;
+}
+
+.nexus-btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.nexus-btn-secondary {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-hairline);
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 0.8125rem;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.nexus-btn-secondary:hover:not(:disabled) {
+  background-color: var(--bg-elevated);
+  border-color: var(--border-strong);
+}
+
+.nexus-btn-secondary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.nexus-btn-danger {
+  background-color: var(--fail-bg);
+  color: var(--fail-fg);
+  border: 1px solid var(--fail-border);
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 0.8125rem;
+  transition: opacity 120ms ease;
+}
+
+.nexus-btn-danger:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+.nexus-btn-pass {
+  background-color: var(--pass-bg);
+  color: var(--pass-fg);
+  border: 1px solid var(--pass-border);
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 0.8125rem;
+  transition: opacity 120ms ease;
+}
+
+.nexus-btn-pass:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--border-strong);
+  border-radius: 9999px;
+}

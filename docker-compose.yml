@@ -1,0 +1,65 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: nexus-agent-os-backend
+    restart: unless-stopped
+    ports:
+      - "${NEXUS_PORT:-8000}:8000"
+    environment:
+      NEXUS_HOST: "0.0.0.0"
+      NEXUS_PORT: "8000"
+      NEXUS_DATA_DIR: "/app/data"
+      NEXUS_KEYS_DIR: "/app/keys"
+      NEXUS_TEMPLATES_DIR: "/app/templates"
+      NEXUS_CORS_ORIGINS: "${NEXUS_CORS_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}"
+      NEXUS_DEFAULT_MODEL: "${NEXUS_DEFAULT_MODEL:-local-sim/nexus-smart-1}"
+      NEXUS_DEFAULT_BUDGET_USD: "${NEXUS_DEFAULT_BUDGET_USD:-25.0}"
+      OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+      ANTHROPIC_API_KEY: "${ANTHROPIC_API_KEY:-}"
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+      DEEPSEEK_API_KEY: "${DEEPSEEK_API_KEY:-}"
+      OPENROUTER_API_KEY: "${OPENROUTER_API_KEY:-}"
+      OLLAMA_BASE_URL: "${OLLAMA_BASE_URL:-http://host.docker.internal:11434}"
+    volumes:
+      - nexus-data:/app/data
+      - nexus-keys:/app/keys
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: "${NEXT_PUBLIC_API_URL:-http://127.0.0.1:8000}"
+    container_name: nexus-agent-os-studio
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: "${NEXT_PUBLIC_API_URL:-http://127.0.0.1:8000}"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/ >/dev/null 2>&1 || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+volumes:
+  nexus-data:
+  nexus-keys:

@@ -1,0 +1,124 @@
+slug: incident-triage-swarm
+name: Incident Triage Swarm
+description: Autonomous incident diagnostics combining runbook memory recall, ReAct tool verification, severity routing, remediation planning, and episodic postmortem archiving.
+version: 1.0.0
+tags:
+  - incident
+  - sre
+  - react-agent
+  - memory
+dag:
+  budget_usd: 2.5
+  triggers:
+    cron: "*/15 * * * *"
+    webhook_enabled: true
+  nodes:
+    - id: alert_intake
+      type: trigger
+      label: Alert Payload Intake
+      position: { x: 60, y: 190 }
+      config:
+        defaults:
+          incident_id: INC-8841
+          service: checkout-api
+          description: "P0 latency spike and 500 errors after database connection pool saturation. Calculate error budget burn 120 * 4."
+    - id: lookup_runbooks
+      type: memory_op
+      label: Hybrid Runbook Recall
+      position: { x: 300, y: 190 }
+      config:
+        operation: search
+        namespace: procedural
+        query: "{{alert_intake.output.service}} {{alert_intake.output.description}}"
+        top_k: 4
+        alpha: 0.5
+    - id: diagnostic_agent
+      type: agent
+      label: ReAct Diagnostic Agent
+      position: { x: 560, y: 190 }
+      config:
+        model: local-sim/nexus-smart-1
+        max_steps: 3
+        tools:
+          - math_eval_safe
+          - text_transform
+        goal: "Investigate incident {{alert_intake.output.incident_id}} on {{alert_intake.output.service}}: {{alert_intake.output.description}}. Runbooks: {{lookup_runbooks.output.context_summary}}"
+    - id: severity_classifier
+      type: llm
+      label: Classify Severity & Impact
+      position: { x: 820, y: 190 }
+      config:
+        model: local-sim/nexus-smart-1
+        response_format: json
+        prompt: "Classify incident {{alert_intake.output.incident_id}}: {{alert_intake.output.description}}. Diagnostic result: {{diagnostic_agent.output.final_answer}}"
+        json_schema:
+          type: object
+          required: [severity, summary, recommendation]
+          properties:
+            severity: { type: string, enum: [critical, high, low] }
+            summary: { type: string }
+            recommendation: { type: string }
+    - id: severity_router
+      type: router
+      label: Escalation Router
+      position: { x: 1060, y: 190 }
+      config:
+        rules:
+          - route: critical_escalation
+            path: severity_classifier.output.severity
+            operator: equals
+            expected: critical
+        default_route: standard_remediation
+    - id: critical_playbook
+      type: llm
+      label: Critical Mitigation Runbook
+      position: { x: 1300, y: 100 }
+      config:
+        model: local-sim/nexus-smart-1
+        prompt: "Draft immediate P0 rollback and mitigation plan for {{alert_intake.output.incident_id}} ({{alert_intake.output.service}}): {{severity_classifier.output.summary}}"
+    - id: standard_ticket
+      type: tool
+      label: Standard Remediation Note
+      position: { x: 1300, y: 290 }
+      config:
+        tool_name: template_render
+        arguments:
+          template: "Logged standard triage ticket for {{inc}} ({{sev}}): {{summary}}"
+          variables:
+            inc: "{{alert_intake.output.incident_id}}"
+            sev: "{{severity_classifier.output.severity}}"
+            summary: "{{severity_classifier.output.summary}}"
+    - id: archive_episodic
+      type: memory_op
+      label: Archive Episodic Postmortem
+      position: { x: 1560, y: 190 }
+      config:
+        operation: write
+        namespace: episodic
+        title: "Incident {{alert_intake.output.incident_id}} ({{alert_intake.output.service}})"
+        content: "Severity={{severity_classifier.output.severity}}. Diagnostics={{diagnostic_agent.output.final_answer}}"
+        tags:
+          - incident
+          - postmortem
+        importance: 0.8
+  edges:
+    - source: alert_intake
+      target: lookup_runbooks
+    - source: lookup_runbooks
+      target: diagnostic_agent
+    - source: diagnostic_agent
+      target: severity_classifier
+    - source: severity_classifier
+      target: severity_router
+    - source: severity_router
+      target: critical_playbook
+      condition: critical_escalation
+      label: critical
+    - source: severity_router
+      target: standard_ticket
+      condition: standard_remediation
+      label: standard
+    - source: critical_playbook
+      target: archive_episodic
+    - source: standard_ticket
+      target: archive_episodic

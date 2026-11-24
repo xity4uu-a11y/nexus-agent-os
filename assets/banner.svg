@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" fill="none">
+  <defs>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#161A23" stroke-width="1" />
+    </pattern>
+    <linearGradient id="top-fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#11151E" />
+      <stop offset="100%" stop-color="#0B0D11" />
+    </linearGradient>
+    <linearGradient id="accent-line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1F242D" />
+      <stop offset="50%" stop-color="#60A5FA" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#1F242D" />
+    </linearGradient>
+  </defs>
+
+  <!-- Base Canvas -->
+  <rect width="1200" height="340" rx="14" fill="url(#top-fade)" />
+  <rect width="1200" height="340" rx="14" fill="url(#grid)" />
+  <rect x="0.75" y="0.75" width="1198.5" height="338.5" rx="13.25" stroke="#1F242D" stroke-width="1.5" />
+
+  <!-- Subtle Horizontal Hairline -->
+  <line x1="48" y1="184" x2="1152" y2="184" stroke="url(#accent-line)" stroke-width="1" />
+
+  <!-- Top Header Strip: Geometric Mark + Title + Version Pill -->
+  <g transform="translate(52, 46)">
+    <!-- Minimalist Geometric DAG Emblem -->
+    <rect x="0" y="0" width="44" height="44" rx="10" fill="#131722" stroke="#283042" stroke-width="1.25" />
+    <circle cx="14" cy="15" r="3.2" fill="#F3F4F6" />
+    <circle cx="30" cy="15" r="3.2" fill="#9CA3AF" />
+    <circle cx="22" cy="30" r="3.2" fill="#60A5FA" />
+    <path d="M16.5 17.2L20.5 27.2M27.5 17.2L23.5 27.2M17.2 15H26.8" stroke="#6B7280" stroke-width="1.6" stroke-linecap="round" />
+
+    <!-- Brand Name -->
+    <text x="60" y="21" fill="#F3F4F6" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="600" letter-spacing="-0.6">
+      Nexus Agent OS
+    </text>
+    <text x="60" y="42" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="400">
+      Local-First Durable Multi-Agent Operating System, Control Plane &amp; Native 28-Tool MCP Server
+    </text>
+  </g>
+
+  <!-- Right Metadata Pill -->
+  <g transform="translate(886, 50)">
+    <rect x="0" y="0" width="262" height="32" rx="16" fill="#121620" stroke="#242B3A" stroke-width="1" />
+    <circle cx="18" cy="16" r="3.5" fill="#4ADE80" />
+    <text x="31" y="20" fill="#CBD5E1" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="500">
+      v1.0.0  ·  LOCAL-FIRST  ·  MIT
+    </text>
+  </g>
+
+  <!-- Subtitle Architectural Spec Line -->
+  <text x="52" y="148" fill="#64748B" font-family="JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" letter-spacing="0.4">
+    SQLITE WAL + FTS5 BM25 + DENSE RRF  ·  FERNET AES-128 VAULT  ·  FASTAPI SSE + NEXT.JS 15 STUDIO  ·  CLAUDE / CURSOR / CODEX / OPENCLAW / ANTIGRAVITY
+  </text>
+
+  <!-- Three Architectural Pillar Cards -->
+  <!-- Pillar 1: Visual DAG Studio & HITL -->
+  <g transform="translate(52, 206)">
+    <rect x="0" y="0" width="348" height="96" rx="10" fill="#10131A" stroke="#1F242D" stroke-width="1" />
+    <rect x="0" y="14" width="3" height="68" rx="1.5" fill="#60A5FA" />
+    <text x="20" y="28" fill="#60A5FA" font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="0.8">
+      01 / DURABLE RUNTIME
+    </text>
+    <text x="20" y="52" fill="#F3F4F6" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="15" font-weight="600">
+      Visual DAG Studio &amp; HITL
+    </text>
+    <text x="20" y="74" fill="#8B95A7" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12">
+      8 node types, checkpointed approvals, SSE spans &amp; replay
+    </text>
+  </g>
+
+  <!-- Connector 1 -> 2 -->
+  <line x1="400" y1="254" x2="426" y2="254" stroke="#2D3545" stroke-width="1.25" />
+  <circle cx="413" cy="254" r="2.5" fill="#475569" />
+
+  <!-- Pillar 2: 28-Tool Native MCP + Hub -->
+  <g transform="translate(426, 206)">
+    <rect x="0" y="0" width="348" height="96" rx="10" fill="#10131A" stroke="#1F242D" stroke-width="1" />
+    <rect x="0" y="14" width="3" height="68" rx="1.5" fill="#4ADE80" />
+    <text x="20" y="28" fill="#4ADE80" font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="0.8">
+      02 / PROTOCOL &amp; ZERO-TRUST
+    </text>
+    <text x="20" y="52" fill="#F3F4F6" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="15" font-weight="600">
+      28-Tool Native MCP + Hub
+    </text>
+    <text x="20" y="74" fill="#8B95A7" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12">
+      Stdio &amp; HTTP JSON-RPC, SHA-256 rug-pull lock &amp; firewall
+    </text>
+  </g>
+
+  <!-- Connector 2 -> 3 -->
+  <line x1="774" y1="254" x2="800" y2="254" stroke="#2D3545" stroke-width="1.25" />
+  <circle cx="787" cy="254" r="2.5" fill="#475569" />
+
+  <!-- Pillar 3: Hybrid Memory & Eval Arena -->
+  <g transform="translate(800, 206)">
+    <rect x="0" y="0" width="348" height="96" rx="10" fill="#10131A" stroke="#1F242D" stroke-width="1" />
+    <rect x="0" y="14" width="3" height="68" rx="1.5" fill="#FBBF24" />
+    <text x="20" y="28" fill="#FBBF24" font-family="JetBrains Mono, ui-monospace, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="0.8">
+      03 / MEMORY &amp; RELIABILITY
+    </text>
+    <text x="20" y="52" fill="#F3F4F6" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="15" font-weight="600">
+      Hybrid Memory &amp; Eval Arena
+    </text>
+    <text x="20" y="74" fill="#8B95A7" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12">
+      FTS5+Vector RRF graph, pass@k, pass^k &amp; 95% bootstrap CI
+    </text>
+  </g>
+</svg>

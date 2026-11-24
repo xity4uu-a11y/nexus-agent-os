@@ -1,0 +1,40 @@
+name: Feature Request
+description: Propose a new capability, workflow node type, grader, or Visual Studio improvement.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Target Area
+      options:
+        - DAG Runtime & Node Types
+        - Native MCP Server & Agent Skills
+        - Universal MCP Hub & Security
+        - Hybrid Memory & Knowledge Graph
+        - Eval Arena & Graders
+        - Visual Studio UI
+        - Documentation & Templates
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: What workflow, debugging, or governance limitation are you trying to solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe the API, CLI, MCP tool, or UI behavior you envision.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered
+      description: Optional workarounds or alternative designs.
+    validations:
+      required: false

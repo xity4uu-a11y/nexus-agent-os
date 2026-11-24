@@ -1,0 +1,109 @@
+slug: pr-security-gate-hitl
+name: PR Security Gate (HITL)
+description: Automated pull-request security analysis with conditional risk routing, durable Human-in-the-Loop approval checkpoint for high-risk changes, and safe fast-path attestation.
+version: 1.0.0
+tags:
+  - security
+  - hitl
+  - governance
+  - router
+dag:
+  budget_usd: 1.5
+  triggers:
+    cron: null
+    webhook_enabled: true
+  nodes:
+    - id: pr_trigger
+      type: trigger
+      label: Pull Request Event
+      position: { x: 60, y: 200 }
+      config:
+        defaults:
+          pr_id: PR-1042
+          author: engineering-bot
+          diff_summary: "Critical authentication middleware patch touching token validation and secret storage."
+    - id: fingerprint_diff
+      type: tool
+      label: SHA-256 Diff Fingerprint
+      position: { x: 300, y: 200 }
+      config:
+        tool_name: text_transform
+        arguments:
+          text: "{{pr_trigger.output.diff_summary}}"
+          operation: sha256
+    - id: security_audit
+      type: llm
+      label: Security Risk Classifier
+      position: { x: 540, y: 200 }
+      config:
+        model: local-sim/nexus-smart-1
+        response_format: json
+        prompt: "Assess security risk for pull request {{pr_trigger.output.pr_id}} by {{pr_trigger.output.author}}. Diff summary: {{pr_trigger.output.diff_summary}}"
+        json_schema:
+          type: object
+          required: [summary, risk_score, verdict, findings]
+          properties:
+            summary: { type: string }
+            risk_score: { type: integer, minimum: 0, maximum: 100 }
+            verdict: { type: string }
+            findings: { type: array, minItems: 2, items: { type: string } }
+    - id: risk_router
+      type: router
+      label: Risk Threshold Router
+      position: { x: 780, y: 200 }
+      config:
+        rules:
+          - route: human_review
+            path: security_audit.output.risk_score
+            operator: gte
+            expected: 50
+        default_route: auto_approve
+    - id: security_approval
+      type: human_approval
+      label: Security Reviewer Sign-Off
+      position: { x: 1040, y: 100 }
+      config:
+        prompt: "Approve merge of {{pr_trigger.output.pr_id}} (risk_score={{security_audit.output.risk_score}})?"
+        payload:
+          pr_id: "{{pr_trigger.output.pr_id}}"
+          diff_sha256: "{{fingerprint_diff.output.result}}"
+          risk_score: "{{security_audit.output.risk_score}}"
+          findings: "{{security_audit.output.findings}}"
+    - id: post_approval_release
+      type: llm
+      label: Release Attestation Summary
+      position: { x: 1300, y: 100 }
+      config:
+        model: local-sim/nexus-smart-1
+        prompt: "Generate concise release attestation for {{pr_trigger.output.pr_id}} approved with note: {{security_approval.output.reviewer_note}}"
+    - id: fast_path_attestation
+      type: tool
+      label: Low-Risk Auto Attestation
+      position: { x: 1040, y: 310 }
+      config:
+        tool_name: template_render
+        arguments:
+          template: "AUTO-APPROVED {{pr_id}} (risk={{risk}}, sha256={{sha}})"
+          variables:
+            pr_id: "{{pr_trigger.output.pr_id}}"
+            risk: "{{security_audit.output.risk_score}}"
+            sha: "{{fingerprint_diff.output.result}}"
+  edges:
+    - source: pr_trigger
+      target: fingerprint_diff
+    - source: fingerprint_diff
+      target: security_audit
+    - source: security_audit
+      target: risk_router
+    - source: risk_router
+      target: security_approval
+      condition: human_review
+      label: "risk >= 50"
+    - source: security_approval
+      target: post_approval_release
+      condition: approved
+      label: approved
+    - source: risk_router
+      target: fast_path_attestation
+      condition: auto_approve
+      label: "risk < 50"

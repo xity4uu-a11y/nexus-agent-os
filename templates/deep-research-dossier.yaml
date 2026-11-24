@@ -1,0 +1,83 @@
+slug: deep-research-dossier
+name: Deep Research Dossier
+description: Multi-stage research pipeline combining Hybrid RRF Memory retrieval, parallel sub-topic analysis, structured dossier synthesis, and automatic knowledge persistence.
+version: 1.0.0
+tags:
+  - research
+  - memory
+  - parallel-map
+  - synthesis
+dag:
+  budget_usd: 2.0
+  triggers:
+    cron: null
+    webhook_enabled: true
+  nodes:
+    - id: start
+      type: trigger
+      label: Research Brief Input
+      position: { x: 60, y: 180 }
+      config:
+        defaults:
+          topic: Zero-Trust Multi-Agent Runtime Architecture
+          angles:
+            - Security Isolation & Guardrails
+            - Durable State & Time-Travel Replay
+            - Hybrid Memory Retrieval Accuracy
+    - id: recall_context
+      type: memory_op
+      label: Recall Prior Knowledge
+      position: { x: 300, y: 180 }
+      config:
+        operation: search
+        query: "{{start.output.topic}}"
+        top_k: 4
+        alpha: 0.5
+    - id: parallel_investigate
+      type: parallel_map
+      label: Parallel Angle Analysis
+      position: { x: 560, y: 180 }
+      config:
+        mode: llm
+        items_path: start.output.angles
+        max_workers: 3
+        model: local-sim/nexus-smart-1
+        prompt: "Analyze angle '{{item}}' for topic '{{start.output.topic}}'. Prior memory:\n{{recall_context.output.context_summary}}"
+        response_format: json
+        json_schema:
+          type: object
+          required: [summary, findings, confidence]
+          properties:
+            summary: { type: string }
+            findings: { type: array, minItems: 2, items: { type: string } }
+            confidence: { type: number }
+    - id: synthesize_dossier
+      type: llm
+      label: Synthesize Executive Dossier
+      position: { x: 840, y: 180 }
+      config:
+        model: local-sim/nexus-smart-1
+        system_prompt: You are a principal technical researcher producing a concise, factual Markdown dossier.
+        prompt: "Produce a markdown dossier for topic: {{start.output.topic}}\n\nParallel analysis:\n{{parallel_investigate.output.results}}\n\nPrior knowledge:\n{{recall_context.output.context_summary}}"
+    - id: persist_dossier
+      type: memory_op
+      label: Persist Dossier to Semantic Memory
+      position: { x: 1120, y: 180 }
+      config:
+        operation: write
+        namespace: semantic
+        title: "Dossier: {{start.output.topic}}"
+        content: "{{synthesize_dossier.output.text}}"
+        tags:
+          - dossier
+          - research
+        importance: 0.85
+  edges:
+    - source: start
+      target: recall_context
+    - source: recall_context
+      target: parallel_investigate
+    - source: parallel_investigate
+      target: synthesize_dossier
+    - source: synthesize_dossier
+      target: persist_dossier

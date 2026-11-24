@@ -1,0 +1,52 @@
+name: Bug Report
+description: Report a defect in the Nexus Agent OS runtime, MCP server, CLI, or Visual Studio.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting an issue. Please provide concrete reproduction details and confirm no API keys or secrets are included in logs.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected Component
+      options:
+        - Durable DAG Runtime / Engine
+        - Native 28-Tool MCP Server
+        - Universal MCP Hub
+        - Hybrid Memory & Knowledge Graph
+        - Runtime Guardrails / Encrypted Vault
+        - Eval Arena / Benchmark
+        - Next.js Visual Studio
+        - CLI / Docker / CI
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What Happened?
+      description: Clear description of the unexpected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction Steps
+      description: Minimal workflow YAML, CLI command, API call, or UI steps to reproduce.
+      placeholder: |
+        1. Run `nexus serve --port 8000`
+        2. Execute ...
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Output of `nexus doctor` (with any sensitive paths redacted), OS, Python version, and Node.js version.
+      placeholder: |
+        OS: Windows 11 / Ubuntu 24.04 / macOS 15
+        Python: 3.11.x
+        Node.js: 22.x
+    validations:
+      required: false

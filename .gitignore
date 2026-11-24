@@ -1,0 +1,47 @@
+# Local runtime data, SQLite databases, and vault secrets
+data/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.key
+*.pem
+
+# Environment files (keep .env.example tracked)
+.env
+.env.*
+!.env.example
+
+# Python environments and build artifacts
+.venv/
+backend/.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+backend/.pytest_cache/
+*.egg-info/
+backend/*.egg-info/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# Node.js / Next.js artifacts (keep frontend/package-lock.json tracked for deterministic npm ci)
+frontend/node_modules/
+node_modules/
+frontend/.next/
+.next/
+frontend/out/
+frontend/next-env.d.ts
+*.tsbuildinfo
+
+# Logs and OS metadata
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
